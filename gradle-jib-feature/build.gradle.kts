@@ -1,5 +1,6 @@
 plugins {
-    `kotlin-dsl`
+    id("java-gradle-plugin")
+    kotlin("jvm")
     id("setup")
     id("java-test-fixtures")
     id("jvm-test-suite")
@@ -36,7 +37,7 @@ configurations.apiElements {
     attributes {
         attribute(
             GradlePluginApiVersion.GRADLE_PLUGIN_API_VERSION_ATTRIBUTE,
-            objects.named(GradleVersion.version("9.7").version)
+            objects.named(GradleVersion.version("9.9").version)
         )
     }
 }
@@ -44,4 +45,10 @@ configurations.apiElements {
 java {
     withJavadocJar()
     withSourcesJar()
+}
+
+testing.suites {
+    withType(JvmTestSuite::class).configureEach {
+        useKotlinTest()
+    }
 }
