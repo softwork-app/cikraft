@@ -39,11 +39,11 @@ public abstract class GenerateOpenAPIProxyTransformer : DefaultTask() {
         workerExecutor.classLoaderIsolation {
             it.classpath.from(workerClasspath)
         }.submit(GenerateOpenAPIProxyTransformerWorker::class.java) {
-            for (apiProxy in this@GenerateOpenAPIProxyTransformer.apiProxies) {
+            for (apiProxy in apiProxies) {
                 it.apiProxies.put(apiProxy.name, apiProxy.apiHosts.get() to apiProxy.clientAuthEnabled.get())
             }
-            it.httpSuffix.set(this@GenerateOpenAPIProxyTransformer.httpSuffix)
-            it.outputDirectory.set(this@GenerateOpenAPIProxyTransformer.outputDirectory)
+            it.httpSuffix.set(httpSuffix)
+            it.outputDirectory.set(outputDirectory)
         }
     }
 }

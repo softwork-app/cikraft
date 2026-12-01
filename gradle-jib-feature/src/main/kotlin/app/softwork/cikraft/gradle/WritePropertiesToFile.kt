@@ -50,9 +50,9 @@ abstract class WritePropertiesToFile : DefaultTask() {
         workerExecutor.classLoaderIsolation {
             it.classpath.from(workerClasspath)
         }.submit(WritePropertiesToFileWorker::class.java) {
-            it.output.set(this@WritePropertiesToFile.output)
+            it.output.set(output)
             it.propertyFiles.from(
-                this@WritePropertiesToFile.propertyFiles.asFileTree.filter {
+                propertyFiles.asFileTree.filter {
                     it.parentFile.name == stage.get()
                 }.asFileTree,
             )

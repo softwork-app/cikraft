@@ -708,7 +708,7 @@ public class LookupCacheBuilder internal constructor(public override val name: S
         assignTo = assignTo,
     )
 
-    public val cachehit: String get() = "${this@LookupCacheBuilder.prefix}.${this@LookupCacheBuilder.name}.cachehit"
+    public val cachehit: String get() = "$prefix.$name.cachehit"
 }
 
 @ProxyDSL
@@ -745,7 +745,7 @@ public class VerifyJWTBuilder internal constructor(public override val name: Str
         ),
     )
 
-    public val valid: String get() = "${this@VerifyJWTBuilder.prefix}.${this@VerifyJWTBuilder.name}.valid"
+    public val valid: String get() = "$prefix.$name.valid"
 }
 
 public sealed interface RefValue {

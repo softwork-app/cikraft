@@ -48,12 +48,8 @@ public abstract class GenerateTypeApiRuntimeProviders : DefaultTask() {
         workerExecutor.classLoaderIsolation {
             it.classpath.from(workerClasspath)
         }.submit(GenerateTypeApiRuntimeProvidersWorker::class.java) {
-            it.apiRuntimeProviders.addAll(
-                this@GenerateTypeApiRuntimeProviders.apiRuntimeProviders.map {
-                    it.name to it.description.orNull
-                },
-            )
-            it.outputDirectory.set(this@GenerateTypeApiRuntimeProviders.outputDirectory)
+            it.apiRuntimeProviders.addAll(apiRuntimeProviders.map { it.name to it.description.orNull })
+            it.outputDirectory.set(outputDirectory)
         }
     }
 }

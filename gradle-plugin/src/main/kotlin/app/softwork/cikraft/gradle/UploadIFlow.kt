@@ -188,7 +188,7 @@ internal abstract class UploadIFlowWorker : WorkAction<UploadIFlowWorker.Params>
                     target = parameters.flowTarget.get(),
                     integrationFlow = definitionsXML.decodeFromString(
                         Definitions.serializer(),
-                        this@UploadIFlowWorker.parameters.definitions.get().asFile.readText(),
+                        parameters.definitions.get().asFile.readText(),
                     ),
                     parameters = Json.decodeFromString(
                         MapSerializer(String.serializer(), Value.serializer()),
