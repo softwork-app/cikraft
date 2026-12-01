@@ -2,6 +2,7 @@ package app.softwork.cikraft.gradle
 
 import org.gradle.api.Named
 import org.gradle.api.NamedDomainObjectContainer
+import org.gradle.api.PolymorphicDomainObjectContainer
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.FileCollection
 import org.gradle.api.plugins.jvm.JvmComponentDependencies
@@ -26,7 +27,7 @@ interface APIProxiesBuildModel : BuildModel {
     val apiRuntimeProviders: NamedDomainObjectContainer<ApiRuntimeProviderBuildModel>
     val apiProxies: NamedDomainObjectContainer<ApiProxyBuildModel>
     val httpSuffix: Provider<String>
-    val stages: NamedDomainObjectContainer<Stage>
+    val stages: PolymorphicDomainObjectContainer<Stage>
 
     val classes: FileCollection
     val runtimeClasspath: FileCollection
