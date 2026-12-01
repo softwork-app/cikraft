@@ -95,6 +95,8 @@ abstract class InfrastructureIntegrationFlowsFeature :
             val parentBuildModel = context.getBuildModel(parentDefinition)
             buildModel.suffix.set(parentBuildModel.suffix)
             buildModel.httpSuffix.set(parentBuildModel.httpSuffix)
+            buildModel.stages.registerBinding(ApiStage::class.java, ApiStage::class.java)
+            buildModel.stages.registerBinding(TransportStage::class.java, TransportStage::class.java)
             buildModel.stages.addAllLater(parentBuildModel.apiStages.elements)
             buildModel.stages.addAllLater(parentBuildModel.transportStages.elements)
             buildModel.integrationPackages.addAll(definition.integrationPackages)
