@@ -37,7 +37,7 @@ configurations.apiElements {
     attributes {
         attribute(
             GradlePluginApiVersion.GRADLE_PLUGIN_API_VERSION_ATTRIBUTE,
-            objects.named(GradleVersion.version("9.7").version)
+            objects.named(GradleVersion.version("9.9").version)
         )
     }
 }
