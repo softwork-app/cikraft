@@ -1,5 +1,6 @@
 package app.softwork.cikraft.gradle
 
+import org.gradle.api.ExtensiblePolymorphicDomainObjectContainer
 import org.gradle.api.Named
 import org.gradle.api.NamedDomainObjectContainer
 import org.gradle.api.PolymorphicDomainObjectContainer
@@ -37,6 +38,7 @@ abstract class DefaultAPIProxiesBuildModel : APIProxiesBuildModel {
     abstract override val httpSuffix: Property<String>
     abstract override val classes: ConfigurableFileCollection
     abstract override val runtimeClasspath: ConfigurableFileCollection
+    abstract override val stages: ExtensiblePolymorphicDomainObjectContainer<Stage>
 }
 
 interface ApiProxy :

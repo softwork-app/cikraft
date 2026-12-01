@@ -1,5 +1,6 @@
 package app.softwork.cikraft.gradle
 
+import org.gradle.api.ExtensiblePolymorphicDomainObjectContainer
 import org.gradle.api.NamedDomainObjectContainer
 import org.gradle.api.PolymorphicDomainObjectContainer
 import org.gradle.api.artifacts.ModuleDependency
@@ -39,4 +40,5 @@ interface SAPCIIFlowsBuildModel : BuildModel {
 abstract class DefaultSAPCIIFlowsBuildModel : SAPCIIFlowsBuildModel {
     abstract override val httpSuffix: Property<String>
     abstract override val suffix: Property<String>
+    abstract override val stages: ExtensiblePolymorphicDomainObjectContainer<Stage>
 }
