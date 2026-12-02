@@ -45,6 +45,9 @@ public abstract class InfrastructureFeature :
             buildModel.suffix.set(definition.suffix)
             buildModel.httpSuffix.set(definition.httpNamespace.zip(buildModel.suffix.orElse("")) { a, b -> "$a$b" })
 
+            buildModel.stages.registerBinding(ApiStage::class.java, ApiStage::class.java)
+            buildModel.stages.registerBinding(TransportStage::class.java, TransportStage::class.java)
+
             buildModel.apiStages.addAll(definition.apiStages)
             buildModel.transportStages.addAll(definition.transportStages)
 
