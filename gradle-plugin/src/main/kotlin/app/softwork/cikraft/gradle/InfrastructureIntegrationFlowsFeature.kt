@@ -508,7 +508,9 @@ public abstract class InfrastructureIntegrationFlowsFeature :
                     parentBuildModel.stages.withType(TransportStage::class.java).all { transportStage ->
                         val transportStageName = transportStage.name
                         transportStage.apiSourceStages.all { apiSourceStage ->
-                            val stage = parentBuildModel.stages.withType(ApiStage::class.java).named(apiSourceStage.name)
+                            val stage = parentBuildModel.stages.withType(
+                                ApiStage::class.java,
+                            ).named(apiSourceStage.name)
 
                             val service = project.gradle.sharedServices.registerIfAbsent(
                                 "cleanTransportPackage" + integrationPackage.name.replace(

@@ -16,6 +16,5 @@
     <ID>MaxLineLength:FlowDSL.kt:StepBuilder$* If you disable this option, the header `SAP_DatastoreEntryFound` is set to false and no exception is thrown, even if the [entryID] does not exist.</ID>
     <ID>MaxLineLength:FlowDSL.kt:incoming = if (subprocess.callActivities.isNotEmpty()) "SequenceFlow_End$suffix" else "SequenceFlow_Start$suffix"</ID>
     <ID>MaxLineLength:StringProperties.kt:*</ID>
-    <ID>ThrowingExceptionsWithoutMessageOrCause:FlowDSL.kt:StepBuilder$Exception()</ID>
   </CurrentIssues>
 </SmellBaseline>
