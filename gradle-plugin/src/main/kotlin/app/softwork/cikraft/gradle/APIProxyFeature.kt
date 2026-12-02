@@ -132,8 +132,7 @@ public abstract class APIProxyFeature :
             buildModel.httpSuffix.set(parentBuildModel.httpSuffix)
             buildModel.stages.registerBinding(ApiStage::class.java, ApiStage::class.java)
             buildModel.stages.registerBinding(TransportStage::class.java, TransportStage::class.java)
-            buildModel.stages.addAllLater(parentBuildModel.apiStages.elements)
-            buildModel.stages.addAllLater(parentBuildModel.transportStages.elements)
+            buildModel.stages.addAllLater(parentBuildModel.stages.elements)
 
             val deps = configurations.dependencyScope("apiProxyWorker") {
                 it.dependencies.add(dependencyFactory.create("app.softwork.cikraft:api:$VERSION"))
@@ -197,7 +196,7 @@ public abstract class APIProxyFeature :
                 }
             apiProxySourceSet.kotlin.srcDir(generateTypesafeApiRuntimeProviders)
 
-            parentBuildModel.apiStages.all { stage ->
+            parentBuildModel.stages.withType(ApiStage::class.java).all { stage ->
                 val stageTaskName = stage.name.replaceFirstChar { it.uppercase() }
 
                 buildModel.apiCertificates.all { apiCertificate ->

@@ -45,34 +45,23 @@ public abstract class InfrastructureFeature :
             buildModel.suffix.set(definition.suffix)
             buildModel.httpSuffix.set(definition.httpNamespace.zip(buildModel.suffix.orElse("")) { a, b -> "$a$b" })
 
-            buildModel.apiStages.addAll(definition.apiStages)
-            buildModel.transportStages.addAll(definition.transportStages)
+            buildModel.stages.registerBinding(ApiStage::class.java, ApiStage::class.java)
+            buildModel.stages.registerBinding(TransportStage::class.java, TransportStage::class.java)
+
+            buildModel.stages.addAll(definition.apiStages)
+            buildModel.stages.addAll(definition.transportStages)
 
             // workaround until Gradle provider migration for Test.environment
             val writeStages = tasks.register("writeStages", WriteStages::class.java) {
                 it.runtimeStages.putAll(
-                    buildModel.apiStages.elements.map {
-                        it.associate {
-                            it.name to it.httpServer.get()
-                        }
-                    },
-                )
-                it.runtimeStages.putAll(
-                    buildModel.transportStages.elements.map {
+                    buildModel.stages.elements.map {
                         it.associate {
                             it.name to it.httpServer.get()
                         }
                     },
                 )
                 it.virtualApiHosts.putAll(
-                    buildModel.apiStages.elements.map {
-                        it.associate {
-                            it.name to it.apiVirtualHosts.associate { it.name to it.apiHttpServer.get() }
-                        }
-                    },
-                )
-                it.virtualApiHosts.putAll(
-                    buildModel.transportStages.elements.map {
+                    buildModel.stages.elements.map {
                         it.associate {
                             it.name to it.apiVirtualHosts.associate { it.name to it.apiHttpServer.get() }
                         }

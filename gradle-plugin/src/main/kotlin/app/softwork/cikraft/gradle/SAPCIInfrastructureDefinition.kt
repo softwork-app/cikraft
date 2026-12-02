@@ -1,6 +1,8 @@
 package app.softwork.cikraft.gradle
 
+import org.gradle.api.ExtensiblePolymorphicDomainObjectContainer
 import org.gradle.api.NamedDomainObjectContainer
+import org.gradle.api.PolymorphicDomainObjectContainer
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.gradle.features.binding.BuildModel
@@ -17,8 +19,7 @@ public interface SAPCIInfrastructureDefinition : Definition<SAPCIInfrastructureB
 }
 
 public interface SAPCIInfrastructureBuildModel : BuildModel {
-    public val apiStages: NamedDomainObjectContainer<ApiStage>
-    public val transportStages: NamedDomainObjectContainer<TransportStage>
+    public val stages: PolymorphicDomainObjectContainer<Stage>
     public val suffix: Provider<String>
     public val httpSuffix: Provider<String>
 }
@@ -26,4 +27,5 @@ public interface SAPCIInfrastructureBuildModel : BuildModel {
 internal abstract class DefaultSAPCIInfrastructureBuildModel : SAPCIInfrastructureBuildModel {
     abstract override val suffix: Property<String>
     abstract override val httpSuffix: Property<String>
+    abstract override val stages: ExtensiblePolymorphicDomainObjectContainer<Stage>
 }

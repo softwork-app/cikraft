@@ -95,8 +95,7 @@ public abstract class InfrastructureIntegrationFlowsFeature :
             buildModel.httpSuffix.set(parentBuildModel.httpSuffix)
             buildModel.stages.registerBinding(ApiStage::class.java, ApiStage::class.java)
             buildModel.stages.registerBinding(TransportStage::class.java, TransportStage::class.java)
-            buildModel.stages.addAllLater(parentBuildModel.apiStages.elements)
-            buildModel.stages.addAllLater(parentBuildModel.transportStages.elements)
+            buildModel.stages.addAllLater(parentBuildModel.stages.elements)
             buildModel.integrationPackages.addAll(definition.integrationPackages)
 
             val projectVersion = project.version.toString().takeUnless { it == Project.DEFAULT_VERSION }
@@ -174,10 +173,7 @@ public abstract class InfrastructureIntegrationFlowsFeature :
             }
 
             val generateStages = tasks.register("generateStages", CreateSAPCIStagesEnum::class.java) {
-                val enumStages = parentBuildModel.apiStages.elements.zip(
-                    parentBuildModel.transportStages.elements,
-                ) { apiStages, transportStages ->
-                    val stages = apiStages + transportStages
+                val enumStages = parentBuildModel.stages.elements.map { stages ->
                     stages.map { stage ->
                         objectFactory.newInstance(EnumStage::class.java, stage.name).apply {
                             stageDescription.set(stage.description)
@@ -223,8 +219,7 @@ public abstract class InfrastructureIntegrationFlowsFeature :
                 "createInfrastructureDryRun",
                 CreateInfrastructureDryRun::class.java,
             ) {
-                it.stageNames.addAll(parentBuildModel.apiStages.names)
-                it.stageNames.addAll(parentBuildModel.transportStages.names)
+                it.stageNames.addAll(parentBuildModel.stages.names)
 
                 it.outputFolder.convention(createInfrastructureDryRunOutputFolder)
                 it.classpath.from(
@@ -234,12 +229,12 @@ public abstract class InfrastructureIntegrationFlowsFeature :
                 )
             }
 
-            val deployToStage = parentBuildModel.apiStages.associateWith { stage ->
+            val deployToStage = parentBuildModel.stages.withType(ApiStage::class.java).associateWith { stage ->
                 val taskName = stage.name.replaceFirstChar { it.uppercase() }
                 tasks.register("deploy${taskName}Infrastructure")
             }
 
-            val undeployToStage = parentBuildModel.apiStages.associateWith { stage ->
+            val undeployToStage = parentBuildModel.stages.withType(ApiStage::class.java).associateWith { stage ->
                 val taskName = stage.name.replaceFirstChar { it.uppercase() }
 
                 tasks.register("undeploy${taskName}Infrastructure", UndeployInfrastructure::class.java) {
@@ -254,7 +249,7 @@ public abstract class InfrastructureIntegrationFlowsFeature :
             }
 
             definition.integrationPackages.all { integrationPackage ->
-                parentBuildModel.apiStages.all { stage ->
+                parentBuildModel.stages.withType(ApiStage::class.java).all { stage ->
                     tasks.register(
                         "create${integrationPackage.name}On${stage.name}",
                         CreateIntegrationPackageTask::class.java,
@@ -271,7 +266,7 @@ public abstract class InfrastructureIntegrationFlowsFeature :
                         it.workerClasspath.from(apiWorkerClasspath)
                     }
                 }
-                parentBuildModel.transportStages.all { transportStage ->
+                parentBuildModel.stages.withType(TransportStage::class.java).all { transportStage ->
                     transportStage.apiSourceStages.all { apiSourceStage ->
                         tasks.register(
                             "transport${integrationPackage.name}To${transportStage.name}From${apiSourceStage.name}",
@@ -440,7 +435,7 @@ public abstract class InfrastructureIntegrationFlowsFeature :
 
                     integrationFlowsSourceSet.kotlin.srcDirs(generateTypeGroovyScriptAccessors)
 
-                    parentBuildModel.apiStages.all { stage ->
+                    parentBuildModel.stages.withType(ApiStage::class.java).all { stage ->
                         val stageName = stage.name.replaceFirstChar { it.uppercase() }
 
                         val uploadIFlow = tasks.register(
@@ -510,10 +505,12 @@ public abstract class InfrastructureIntegrationFlowsFeature :
                             it.flowIds.add(iFlowBuildModel.name)
                         }
                     }
-                    parentBuildModel.transportStages.all { transportStage ->
+                    parentBuildModel.stages.withType(TransportStage::class.java).all { transportStage ->
                         val transportStageName = transportStage.name
                         transportStage.apiSourceStages.all { apiSourceStage ->
-                            val stage = parentBuildModel.apiStages.named(apiSourceStage.name)
+                            val stage = parentBuildModel.stages.withType(
+                                ApiStage::class.java,
+                            ).named(apiSourceStage.name)
 
                             val service = project.gradle.sharedServices.registerIfAbsent(
                                 "cleanTransportPackage" + integrationPackage.name.replace(
