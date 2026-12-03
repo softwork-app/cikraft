@@ -1,6 +1,9 @@
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention")
+    id("org.jetbrains.kotlinx.kover.aggregation")
 }
+
+pluginManager.apply(KoverCoberturaSettingsPlugin::class)
 
 dependencyResolutionManagement {
     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
@@ -59,5 +62,13 @@ dependencyResolutionManagement {
         }
 
         gradlePluginPortal()
+    }
+}
+
+kover {
+    enableCoverage()
+
+    reports {
+        includedClasses.add("app.softwork.cikraft.*")
     }
 }
