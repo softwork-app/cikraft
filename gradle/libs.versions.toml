@@ -1,7 +1,7 @@
 [versions]
 kotlin = "2.4.21"
 ktor = "3.6.2"
-ksp = "2.3.14"
+ksp = "2.3.15"
 kfx = "0.2.19"
 serialization = "1.13.0"
 
