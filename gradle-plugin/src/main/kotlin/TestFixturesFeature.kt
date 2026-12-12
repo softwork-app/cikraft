@@ -11,7 +11,7 @@ import org.gradle.features.binding.ProjectFeatureApplyAction
 import org.gradle.features.binding.ProjectFeatureBinding
 import org.gradle.features.binding.ProjectFeatureBindingBuilder
 import org.gradle.features.dsl.bindProjectFeature
-import org.jetbrains.kotlin.gradle.declarative.projecttypes.jvmapplication.JvmApplicationProjectType
+import org.jetbrains.kotlin.gradle.declarative.projecttype.JvmApplicationProjectType
 import javax.inject.Inject
 
 @BindsProjectFeature(TestFixturesFeature::class)
