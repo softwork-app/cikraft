@@ -9,12 +9,6 @@ plugins {
 kotlin {
     jvmToolchain(21)
     explicitApi()
-    compilerOptions {
-        optIn.add("kotlin.uuid.ExperimentalUuidApi")
-
-        freeCompilerArgs.add("-Xcontext-parameters")
-        freeCompilerArgs.add("-Xannotation-default-target=param-property")
-    }
 }
 
 dependencies {
