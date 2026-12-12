@@ -36,7 +36,7 @@ detekt {
     ignoreFailures = providers.gradleProperty("ignoreDetektFailures").map { it.toBoolean() }.orElse(false)
 
     dependencies {
-        detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:${detekt.toolVersion.get()}")
+        plugin("dev.detekt:detekt-rules-ktlint-wrapper:${toolVersion.get()}")
     }
 }
 
