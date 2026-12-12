@@ -36,18 +36,18 @@ dependencies {
 val Provider<PluginDependency>.dep: Provider<String> get() = map { "${it.pluginId}:${it.pluginId}.gradle.plugin:${it.version}" }
 
 tasks.validatePlugins {
-    enableStricterValidation.set(true)
+    enableStricterValidation = true
 }
 
 val version = tasks.register("createVersion", VersionTask::class) {
-    ktorCio.set(libs.ktor.client.cio.map { it.toString() })
-    ktorLogging.set(libs.ktor.client.logging.map { it.toString() })
-    sapCIScriptApi.set(libs.sapci.script.api.map { it.toString() })
-    sapCIGeneric.set(libs.sapci.generic.api.map { it.toString() })
-    sapCIAdapter.set(libs.sapci.adapter.api.map { it.toString() })
-    camel.set(libs.apache.camel.map { it.toString() })
-    activation.set(libs.sapci.javax.activation.map { it.toString() })
-    groovy.set(libs.groovy.all.map { it.toString() })
+    ktorCio = libs.ktor.client.cio.map { it.toString() }
+    ktorLogging = libs.ktor.client.logging.map { it.toString() }
+    sapCIScriptApi = libs.sapci.script.api.map { it.toString() }
+    sapCIGeneric = libs.sapci.generic.api.map { it.toString() }
+    sapCIAdapter = libs.sapci.adapter.api.map { it.toString() }
+    camel = libs.apache.camel.map { it.toString() }
+    activation = libs.sapci.javax.activation.map { it.toString() }
+    groovy = libs.groovy.all.map { it.toString() }
 }
 
 sourceSets.main {
@@ -72,7 +72,7 @@ configurations.apiElements {
     attributes {
         attribute(
             GradlePluginApiVersion.GRADLE_PLUGIN_API_VERSION_ATTRIBUTE,
-            objects.named(GradleVersion.version("9.9").version)
+            named(GradleVersion.version("9.9").version)
         )
     }
 }
