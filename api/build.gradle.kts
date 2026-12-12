@@ -44,7 +44,7 @@ testing {
 
             targets.configureEach {
                 testTask {
-                    javaLauncher.set(javaToolchains.launcherFor {})
+                    javaLauncher = javaToolchains.launcherFor {}
                     environment("TRIAL_API_CLIENT_ID", providers.gradleProperty("TRIAL_API_CLIENT_ID").get())
                     environment("TRIAL_API_CLIENT_SECRET", providers.gradleProperty("TRIAL_API_CLIENT_SECRET").get())
                     environment("TRIAL_RT_CLIENT_ID", providers.gradleProperty("TRIAL_RT_CLIENT_ID").get())

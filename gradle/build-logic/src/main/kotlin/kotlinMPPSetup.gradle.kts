@@ -11,7 +11,7 @@ kotlin {
     jvmToolchain(8)
     explicitApi()
     compilerOptions {
-        allWarningsAsErrors.set(true)
+        allWarningsAsErrors = true
     }
 
     jvm()

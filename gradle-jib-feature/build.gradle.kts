@@ -19,7 +19,7 @@ dependencies {
 }
 
 tasks.validatePlugins {
-    enableStricterValidation.set(true)
+    enableStricterValidation = true
 }
 
 gradlePlugin {
@@ -37,7 +37,7 @@ configurations.apiElements {
     attributes {
         attribute(
             GradlePluginApiVersion.GRADLE_PLUGIN_API_VERSION_ATTRIBUTE,
-            objects.named(GradleVersion.version("9.9").version)
+            named(GradleVersion.version("9.9").version)
         )
     }
 }

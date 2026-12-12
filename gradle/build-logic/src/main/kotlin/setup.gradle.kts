@@ -11,8 +11,8 @@ dokka {
         val sourceSetName = name
         File("$module/src/$sourceSetName").takeIf { it.exists() }?.let {
             sourceLink {
-                localDirectory.set(file("src/$sourceSetName/kotlin"))
-                remoteUrl.set(uri("https://github.com/softwork-app/cikraft/tree/main/$module/src/$sourceSetName/kotlin"))
+                localDirectory = file("src/$sourceSetName/kotlin")
+                remoteUrl = uri("https://github.com/softwork-app/cikraft/tree/main/$module/src/$sourceSetName/kotlin")
             }
         }
         externalDocumentationLinks {
@@ -46,7 +46,7 @@ tasks.register<Delete>("deleteDetektBaseline") {
 
 configurations.consumable("sarif") {
     attributes {
-        attribute(Usage.USAGE_ATTRIBUTE, objects.named("detekt-sarif"))
+        attribute(Usage.USAGE_ATTRIBUTE, named("detekt-sarif"))
     }
     outgoing {
         artifact(tasks.detekt.flatMap { it.reports.sarif.outputLocation })
