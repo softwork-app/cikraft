@@ -29,7 +29,13 @@ private fun generateDataStorePolling(createdFlow: CreatedFlow): FileSpec {
     function.receiver(
         LambdaTypeName.get(
             parameters = listOf(ParameterSpec.unnamed(STRING)),
-            returnType = ClassName("kotlinx.coroutines.flow", "Flow").parameterizedBy(STRING),
+            returnType = ClassName("kotlinx.coroutines.flow", "Flow")
+                .parameterizedBy(
+                    ClassName("kotlin", "Pair").parameterizedBy(
+                        STRING,
+                        STRING,
+                    ),
+                ),
         ),
     )
 
@@ -43,7 +49,7 @@ private fun generateDataStorePolling(createdFlow: CreatedFlow): FileSpec {
     )
     val sender = createdFlow.type as CreatedFlow.Type.DataStore
 
-    function.beginControlFlow("invoke(%S).collect", sender.name)
+    function.beginControlFlow("invoke(%S).collect { (entryId, entry) ->", sender.name)
     function.addStatement(
         "%M(%L.%M)",
         MemberName("kotlinx.coroutines", "delay", isExtension = true),
@@ -585,7 +591,7 @@ private fun FunSpec.Builder.callFunctionFromDataStore(createdFlow: CreatedFlow) 
                         if (usesContentNegotiation) {
                             val contentNegotiation = input.contentNegotiations.first()
                             add(
-                                "${input.propertyName} = %T%L.decodeFromString(%L, it),",
+                                "${input.propertyName} = %T%L.decodeFromString(%L, entry),",
                                 contentNegotiation.factoryKlass.toKotlinPoet(false),
                                 CodeBlock.of(if (contentNegotiation.factoryKlass.isStatic) "" else "()"),
                                 input.klass.getSerializer(),
@@ -593,6 +599,10 @@ private fun FunSpec.Builder.callFunctionFromDataStore(createdFlow: CreatedFlow) 
                         } else {
                             add("${input.propertyName} = it,")
                         }
+                    }
+
+                    is Header if (input.name == "SapDataStoreId") -> {
+                        add("${input.propertyName} = entryId,")
                     }
 
                     is Header -> TODO("Headers are not yet supported")
