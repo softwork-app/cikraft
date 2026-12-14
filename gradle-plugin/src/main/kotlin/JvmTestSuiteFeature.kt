@@ -23,7 +23,7 @@ import org.gradle.features.binding.ProjectFeatureBindingBuilder
 import org.gradle.features.dsl.bindProjectFeature
 import org.gradle.language.base.plugins.LifecycleBasePlugin
 import org.gradle.testing.base.TestingExtension
-import org.jetbrains.kotlin.gradle.declarative.projecttype.JvmApplicationProjectType
+import org.jetbrains.kotlin.gradle.declarative.projecttypes.jvmapplication.JvmApplicationProjectType
 import javax.inject.Inject
 
 // https://github.com/Kotlin/declarative-gradle-jetbrains-ecosystem-plugin/issues/50
