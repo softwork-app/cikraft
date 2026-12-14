@@ -106,7 +106,7 @@ public fun Route.BazA(
               }
               call.response.status(HttpStatusCode.fromValue(result.fooHeader))
               if (result.optionalHeader != null) {
-                call.response.responseHeader("X-FOO", result.optionalHeader)
+                call.response.responseHeader("X-FOO", result.optionalHeader!!)
               }
               for ((key, value) in result.headers) {
                 call.response.responseHeader(key, value)

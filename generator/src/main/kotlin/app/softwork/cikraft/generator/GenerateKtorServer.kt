@@ -505,14 +505,18 @@ private fun FunSpec.Builder.addOutput(
             } else {
                 if (output.nullable) {
                     beginControlFlow("if ($ref.${output.propertyName} != null)")
-                }
-                addStatement(
-                    "call.response.%M(%S, $ref.${output.propertyName})",
-                    header,
-                    output.name,
-                )
-                if (output.nullable) {
+                    addStatement(
+                        "call.response.%M(%S, $ref.${output.propertyName}!!)",
+                        header,
+                        output.name,
+                    )
                     endControlFlow()
+                } else {
+                    addStatement(
+                        "call.response.%M(%S, $ref.${output.propertyName})",
+                        header,
+                        output.name,
+                    )
                 }
             }
         }
