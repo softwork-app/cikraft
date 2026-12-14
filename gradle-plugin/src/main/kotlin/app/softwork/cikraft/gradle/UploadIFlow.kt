@@ -23,12 +23,10 @@ import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
-import org.gradle.api.services.ServiceReference
 import org.gradle.api.tasks.Classpath
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.InputFiles
-import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
@@ -40,19 +38,12 @@ import javax.inject.Inject
 import org.gradle.api.logging.Logging as GradleLogger
 
 @UntrackedTask(because = "Uploading a IFlow is a remote operation")
-internal abstract class UploadIFlow @Inject constructor(
-    @get:Input
-    private val stageName: String,
-) : DefaultTask() {
+internal abstract class UploadIFlow @Inject constructor(stageName: String) : DefaultTask() {
     init {
         group = "cikraft"
         val isOffline = project.gradle.startParameter.isOffline
         onlyIf { !isOffline }
     }
-
-    @get:ServiceReference
-    @get:Optional
-    abstract val lockService: Property<TransportLockBuildService>
 
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.NONE)
@@ -111,8 +102,6 @@ internal abstract class UploadIFlow @Inject constructor(
 
     @TaskAction
     protected fun create() {
-        lockService.orNull?.initialize(workerExecutor)
-
         workerExecutor.classLoaderIsolation {
             it.classpath.from(workerClasspath)
         }.submit(UploadIFlowWorker::class.java) {
