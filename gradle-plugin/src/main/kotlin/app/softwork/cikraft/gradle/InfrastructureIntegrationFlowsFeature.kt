@@ -512,26 +512,6 @@ public abstract class InfrastructureIntegrationFlowsFeature :
                                 ApiStage::class.java,
                             ).named(apiSourceStage.name)
 
-                            val service = project.gradle.sharedServices.registerIfAbsent(
-                                "cleanTransportPackage" + integrationPackage.name.replace(
-                                    "_",
-                                    "",
-                                ) + apiSourceStage.name,
-                                TransportLockBuildService::class.java,
-                            ) {
-                                it.parameters {
-                                    it.packageID.set(integrationPackage.name.replace("_", ""))
-                                    it.apiSourceStage.set(apiSourceStage.name)
-
-                                    it.apiServer.set(stage.flatMap { it.apiServer })
-                                    it.authServer.set(stage.flatMap { it.authServer })
-                                    it.packageName.set(integrationPackage.name)
-                                    it.packageDescription.set(integrationPackage.description)
-                                    it.packageVersion.set(projectVersion)
-                                    it.workerClasspath.from(apiWorkerClasspath)
-                                }
-                            }
-
                             val uploadIFlow = tasks.register(
                                 "upload${iFlowBuildModel.name}On${apiSourceStage.name}ForTransportTo$transportStageName",
                                 UploadIFlow::class.java,
@@ -546,8 +526,6 @@ public abstract class InfrastructureIntegrationFlowsFeature :
                                     createInfrastructureDryRun.flatMap { it.outputFolder }
                                         .map { it.file("definitions/${iFlowBuildModel.name}.xml") },
                                 )
-
-                                it.lockService.set(service)
 
                                 it.apiServer.set(stage.flatMap { it.apiServer })
                                 it.authServer.set(stage.flatMap { it.authServer })
