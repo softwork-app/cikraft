@@ -25,7 +25,7 @@ pluginManagement {
 
 plugins {
     id("myRepos")
-    id("org.jetbrains.ecosystem").version("0.155.0")
+    id("org.jetbrains.ecosystem").version("0.97.0")
     id("app.softwork.cikraft.ecosystem")
 }
 

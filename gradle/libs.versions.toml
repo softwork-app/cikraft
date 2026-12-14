@@ -48,7 +48,7 @@ validation-runtime = { module = "io.github.hfhbd.validation:runtime", version = 
 
 logback = { module = "ch.qos.logback:logback-classic", version = "1.6.8" }
 
-kotlin-ecosystem = { module = "org.jetbrains.ecosystem:ecosystem-plugin", version = "0.155.0" }
+kotlin-ecosystem = { module = "org.jetbrains.ecosystem:ecosystem-plugin", version = "0.117.0" }
 
 androidx-annotations = { module = "androidx.annotation:annotation", version = "1.11.0" }
 
