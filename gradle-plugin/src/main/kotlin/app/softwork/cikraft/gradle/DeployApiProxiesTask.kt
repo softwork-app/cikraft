@@ -52,10 +52,11 @@ public abstract class DeployApiProxiesTask @Inject constructor(private val apiNa
 
     @TaskAction
     internal fun deploy() {
+        apiTransportParallelBuildService.get()
+
         workerExecutor.processIsolation {
             it.classpath.from(workerClasspath)
         }.submit(CreateApiProxiesWorker::class.java) {
-            it.apiTransportParallelBuildService.set(apiTransportParallelBuildService)
             it.apiName.set(apiName)
             it.httpSuffix.set(httpSuffix)
             it.apiPortalServer.set(apiPortalServer)
