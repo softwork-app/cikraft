@@ -22,6 +22,11 @@ kotlin {
                 compileOnly(libs.sapci.generic.api)
             }
         }
+        jvmTest {
+            dependencies {
+                implementation(libs.sapci.generic.api)
+            }
+        }
     }
 
     publishing {
