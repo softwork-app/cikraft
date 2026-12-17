@@ -676,6 +676,9 @@ public abstract class InfrastructureIntegrationFlowsR8Feature :
                 it.dependencies.add(dependencyFactory.create(SAPCI_GENERIC_API))
                 it.dependencies.add(dependencyFactory.create(SAPCI_CAMEL))
                 it.dependencies.add(dependencyFactory.create(SAPCI_ACTIVATION))
+                it.dependencies.add(
+                    dependencyFactory.create("app.softwork.cikraft:runtime-value-mapping-api:$VERSION"),
+                )
             }
 
             val r8LibJars = configurations.resolvable("r8LibJars${iFlowBuildModel.name}") {
