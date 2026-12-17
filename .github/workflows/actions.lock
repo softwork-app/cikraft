@@ -5,7 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/codeql-analysis.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.5'
+        - 'github/codeql-action@v4.39.7'
         - 'gradle/actions@v6.5.0'
     '.github/workflows/dependencies.yml':
         - 'actions/checkout@v7.0.1'
@@ -17,7 +17,7 @@ workflows:
         - 'gradle/actions@v6.5.0'
     '.github/workflows/main.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.5'
+        - 'github/codeql-action@v4.39.7'
         - 'gradle/actions@v6.5.0'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
@@ -66,9 +66,9 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
-    'github/codeql-action@v4.39.5':
-        ref: 'v4.39.5'
-        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
+    'github/codeql-action@v4.39.7':
+        ref: 'v4.39.7'
+        commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         owner_id: 9919
         repo_id: 259445878
     'gradle/actions@v6.5.0':
