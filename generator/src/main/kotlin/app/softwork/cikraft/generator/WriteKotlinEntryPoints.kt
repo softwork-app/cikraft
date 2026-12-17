@@ -554,9 +554,8 @@ private fun Script.getInputs(): CodeBlock = CodeBlock.builder().apply {
                 )
 
                 input.klass.isValueMappingApi() -> add(
-                    "${input.propertyName} = %T.getService<%T>(%T::class.java, null).keyManager,\n",
+                    "${input.propertyName} = %T.getService(%T::class.java, null),\n",
                     ITApiFactory,
-                    VALUE_MAPPING_API,
                     VALUE_MAPPING_API,
                 )
 
