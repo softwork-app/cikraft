@@ -373,6 +373,7 @@ public abstract class InfrastructureIntegrationFlowsFeature :
                             it.dependencies.add(dependencyFactory.create(SAPCI_GENERIC_API))
                             it.dependencies.add(dependencyFactory.create(SAPCI_CAMEL))
                             it.dependencies.add(dependencyFactory.create(SAPCI_ACTIVATION))
+                            it.dependencies.add(dependencyFactory.create("app.softwork.cikraft:runtime-value-mapping-api:$VERSION"))
                         }
                     }
 
