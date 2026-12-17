@@ -736,7 +736,13 @@ private fun NormalClass.toNormalSchema(
                                 "key of the map ${member.name} must be Kotlin.String, was ${propertyType.key}"
                             }
                             val valueType = propertyType.value
-                            val openApiSchema = valueType.toSchema(kdoc = null, refOnly = false, sealedSubClasses = sealedSubClasses, add = add, nullable = false)
+                            val openApiSchema = valueType.toSchema(
+                                kdoc = null,
+                                refOnly = false,
+                                sealedSubClasses = sealedSubClasses,
+                                add = add,
+                                nullable = false,
+                            )
                             if (valueType is Class) {
                                 add(valueType.getName(), openApiSchema)
                             }
