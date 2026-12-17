@@ -34,5 +34,6 @@ include(":integration-flow-builder-runtime")
 include(":api-proxies-builder-runtime")
 
 include(":runtime")
+include(":runtime-value-mapping-api")
 
 include(":ktor-server-engine")

@@ -553,6 +553,13 @@ private fun Script.getInputs(): CodeBlock = CodeBlock.builder().apply {
                     KeystoreService,
                 )
 
+                input.klass.isValueMappingApi() -> add(
+                    "${input.propertyName} = %T.getService<%T>(%T::class.java, null).keyManager,\n",
+                    ITApiFactory,
+                    VALUE_MAPPING_API,
+                    VALUE_MAPPING_API,
+                )
+
                 !input.hasDefault -> add(
                     "${input.propertyName} = getProperty(%S) as %T,\n",
                     input.propertyName,
@@ -750,11 +757,15 @@ internal val MESSAGE_LOG = ClassName("com.sap.it.api.msglog", "MessageLog")
 
 internal fun Type.isMessageLog(): Boolean = this is NormalClass && qualifiedName == MESSAGE_LOG.canonicalName
 
+internal val VALUE_MAPPING_API = ClassName("com.sap.it.api.mapping", "ValueMappingApi")
+
+internal fun Type.isValueMappingApi(): Boolean = this is NormalClass && qualifiedName == VALUE_MAPPING_API.canonicalName
+
 internal val DATA_SOURCE = ClassName("javax.sql", "DataSource")
 
 internal fun Type.isDataSource(): Boolean = this is NormalClass && qualifiedName == DATA_SOURCE.canonicalName
 
-internal val KEY_MANAGER = ClassName("javax.net.ssl", "KeyManager")
+private val KEY_MANAGER = ClassName("javax.net.ssl", "KeyManager")
 
 internal fun Type.isKeyManager(): Boolean = this is NormalClass && qualifiedName == KEY_MANAGER.canonicalName
 

@@ -46,6 +46,7 @@ public abstract class SAPCIEcosystemPlugin : Plugin<Settings> {
                 it.library("sapci-groovy", SAPCI_GROOVY)
 
                 it.library("runtime", "app.softwork.cikraft:runtime:$VERSION")
+                it.library("runtime-valueMappingApi", "app.softwork.cikraft:runtime-value-mapping-api:$VERSION")
                 it.library("core", "app.softwork.cikraft:core:$VERSION")
             }
         }

@@ -707,15 +707,39 @@ private fun NormalClass.toNormalSchema(
                     when (val propertyType = member.type) {
                         is Builtin -> continue
 
-                        is Type.ARRAY -> propertyType.item.toArrayType(kdoc = null, false, false, sealedSubClasses, add)
+                        is Type.ARRAY -> propertyType.item.toArrayType(
+                            kdoc = null,
+                            refOnly = false,
+                            uniqueItems = false,
+                            sealedSubClasses = sealedSubClasses,
+                            add = add,
+                        )
 
-                        is LIST -> propertyType.item.toArrayType(kdoc = null, false, false, sealedSubClasses, add)
+                        is LIST -> propertyType.item.toArrayType(
+                            kdoc = null,
+                            refOnly = false,
+                            uniqueItems = false,
+                            sealedSubClasses = sealedSubClasses,
+                            add = add,
+                        )
 
-                        is SET -> propertyType.item.toArrayType(kdoc = null, false, true, sealedSubClasses, add)
+                        is SET -> propertyType.item.toArrayType(
+                            kdoc = null,
+                            refOnly = false,
+                            uniqueItems = true,
+                            sealedSubClasses = sealedSubClasses,
+                            add = add,
+                        )
 
                         is MAP -> {
-                            propertyType.key.toArrayType(kdoc = null, false, false, sealedSubClasses, add)
-                            propertyType.value.toArrayType(kdoc = null, false, false, sealedSubClasses, add)
+                            require(propertyType.key == Builtin.STRING) {
+                                "key of the map ${member.name} must be Kotlin.String, was ${propertyType.key}"
+                            }
+                            val valueType = propertyType.value
+                            val openApiSchema = valueType.toSchema(kdoc = null, refOnly = false, sealedSubClasses = sealedSubClasses, add = add, nullable = false)
+                            if (valueType is Class) {
+                                add(valueType.getName(), openApiSchema)
+                            }
                         }
 
                         is Type.Parameter, is Type.STAR -> continue
