@@ -42,7 +42,7 @@ private fun TypeSpec.Builder.addProperty(
     iFlowRawName: String,
     defaultValue: Value?,
 ) {
-    if (input.klass.isDataSource() || input.klass.isKeyManager()) {
+    if (input.klass.isDataSource() || input.klass.isKeyManager() || input.klass.isValueMappingApi()) {
         return
     }
 

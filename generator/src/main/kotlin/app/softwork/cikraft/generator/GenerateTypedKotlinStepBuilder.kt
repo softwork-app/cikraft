@@ -55,6 +55,7 @@ private fun createEntryPointFunction(
                 it.klass.isMessage() -> Unit
                 it.klass.isMessageLog() -> Unit
                 it.klass.isKeyManager() -> Unit
+                it.klass.isValueMappingApi() -> Unit
                 else -> injected.add(it.propertyName)
             }
 

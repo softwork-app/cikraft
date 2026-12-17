@@ -363,7 +363,9 @@ private fun KSDeclaration.toType(
     includeDetails: Boolean,
     addSealedSubClass: (SealedSubClass) -> Unit,
 ): Type {
-    val name = qualifiedName!!
+    val name = requireNotNull(qualifiedName) {
+        "$simpleName is not resolvable"
+    }
 
     return when (name.asString()) {
         "kotlin.String" -> Type.Builtin.STRING
