@@ -21,8 +21,6 @@ import com.sap.it.api.keystore.KeystoreService
 import com.sap.it.api.msglog.MessageLog
 import com.sap.it.api.securestore.SecureStoreService
 import java.io.InputStream
-import java.util.concurrent.ExecutionException
-import java.util.concurrent.Executors
 import javax.naming.InitialContext
 import javax.sql.DataSource
 import kotlin.Boolean
@@ -35,10 +33,7 @@ import kotlin.collections.Map
 import kotlin.jvm.JvmName
 import kotlin.stackTraceToString
 import kotlin.text.toInt
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.asCoroutineDispatcher
-import kotlinx.coroutines.async
-import kotlinx.coroutines.future.asCompletableFuture
+import kotlinx.coroutines.runBlocking
 import kotlinx.io.asInputStream
 import kotlinx.io.asSource
 import kotlinx.io.buffered
@@ -226,23 +221,13 @@ public fun Message.fooSuspendCiKraftEntrypoint(): Message {
     }
   }
   try {
-    val executor = Executors.newCachedThreadPool()
-    val executorCoroutineDispatcher = executor.asCoroutineDispatcher()
-    val output = try {
-      val scope = CoroutineScope(executorCoroutineDispatcher)
-      val deferred = scope.async {
-        fooSuspend(body = requestFactory.decodeFromString(String.serializer(), getBody(String::class.java)),
-            b = getHeader("B", String::class.java),
-            c = ITApiFactory.getService<SecureStoreService>(SecureStoreService::class.java, null).getUserCredential(getProperty("c") as String).password,
-            d = ITApiFactory.getService<SecureStoreService>(SecureStoreService::class.java, null).getUserCredential(getProperty("d") as String).password,
-            e = getProperty("E") as Int,
-            )
-      }
-      deferred.asCompletableFuture().get()
-    } catch (suspendUserError: ExecutionException) {
-      throw suspendUserError.cause!!
-    } finally {
-      executorCoroutineDispatcher.close()
+    val output = runBlocking {
+      fooSuspend(body = requestFactory.decodeFromString(String.serializer(), getBody(String::class.java)),
+          b = getHeader("B", String::class.java),
+          c = ITApiFactory.getService<SecureStoreService>(SecureStoreService::class.java, null).getUserCredential(getProperty("c") as String).password,
+          d = ITApiFactory.getService<SecureStoreService>(SecureStoreService::class.java, null).getUserCredential(getProperty("d") as String).password,
+          e = getProperty("E") as Int,
+          )
     }
     setProperty("_RESULT_", output)
     body = responseFactory.encodeToString(String.serializer(), output.body)
@@ -523,19 +508,9 @@ public fun Message.rawCiKraftEntrypoint(): Message {
 context(messageLog: MessageLog)
 public fun Message.rawSuspendCiKraftEntrypoint(): Message {
   try {
-    val executor = Executors.newCachedThreadPool()
-    val executorCoroutineDispatcher = executor.asCoroutineDispatcher()
-    try {
-      val scope = CoroutineScope(executorCoroutineDispatcher)
-      val deferred = scope.async {
-        rawSuspend(rawMessage = this@rawSuspendCiKraftEntrypoint,
-            )
-      }
-      deferred.asCompletableFuture().get()
-    } catch (suspendUserError: ExecutionException) {
-      throw suspendUserError.cause!!
-    } finally {
-      executorCoroutineDispatcher.close()
+    runBlocking {
+      rawSuspend(rawMessage = this@rawSuspendCiKraftEntrypoint,
+          )
     }
   } catch (throwable: Throwable) {
     messageLog.addAttachmentAsString("caughtThrowablerawSuspend", throwable.stackTraceToString(), "text/plain")
@@ -662,21 +637,11 @@ public fun Message.twoPart1CiKraftEntrypoint(): Message {
     }
   }
   try {
-    val executor = Executors.newCachedThreadPool()
-    val executorCoroutineDispatcher = executor.asCoroutineDispatcher()
-    val output = try {
-      val scope = CoroutineScope(executorCoroutineDispatcher)
-      val deferred = scope.async {
-        twoPart1(body = requestFactory.decodeFromString(FooInput.serializer(), getBody(String::class.java)),
-            b = getHeader("B", String::class.java),
-            injected = getProperty("injected") as Boolean,
-            )
-      }
-      deferred.asCompletableFuture().get()
-    } catch (suspendUserError: ExecutionException) {
-      throw suspendUserError.cause!!
-    } finally {
-      executorCoroutineDispatcher.close()
+    val output = runBlocking {
+      twoPart1(body = requestFactory.decodeFromString(FooInput.serializer(), getBody(String::class.java)),
+          b = getHeader("B", String::class.java),
+          injected = getProperty("injected") as Boolean,
+          )
     }
     setProperty("_RESULT_", output)
     body = output.body
@@ -747,20 +712,10 @@ public fun Message.twoPart2CiKraftEntrypoint(): Message {
     errorContentType = "application/json"
   }
   try {
-    val executor = Executors.newCachedThreadPool()
-    val executorCoroutineDispatcher = executor.asCoroutineDispatcher()
-    val output = try {
-      val scope = CoroutineScope(executorCoroutineDispatcher)
-      val deferred = scope.async {
-        twoPart2(body = body as FooOutput2,
-            b = getHeader("B", String::class.java),
-            )
-      }
-      deferred.asCompletableFuture().get()
-    } catch (suspendUserError: ExecutionException) {
-      throw suspendUserError.cause!!
-    } finally {
-      executorCoroutineDispatcher.close()
+    val output = runBlocking {
+      twoPart2(body = body as FooOutput2,
+          b = getHeader("B", String::class.java),
+          )
     }
     setProperty("_RESULT_", output)
     body = responseFactory.encodeToString(String.serializer(), output.body)
