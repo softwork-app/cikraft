@@ -292,29 +292,14 @@ private fun FunSpec.Builder.callMethod(
 ) {
     val hasOutput = entryPoint.outputJvmName != "kotlin.Unit"
 
-    if (entryPoint.isSuspend) {
-        addStatement(
-            "val executor = %T.newCachedThreadPool()",
-            ClassName("java.util.concurrent", "Executors"),
-        )
-        addStatement(
-            "val executorCoroutineDispatcher = executor.%M()",
-            MemberName("kotlinx.coroutines", "asCoroutineDispatcher", isExtension = true),
-        )
+    val runBlocking = MemberName("kotlinx.coroutines", "runBlocking", isExtension = true)
 
+    if (entryPoint.isSuspend) {
         if (hasOutput) {
-            beginControlFlow("val output = try")
+            beginControlFlow("val output = %M", runBlocking)
         } else {
-            beginControlFlow("try")
+            beginControlFlow("%M", runBlocking)
         }
-        addStatement(
-            "val scope = %M(executorCoroutineDispatcher)",
-            MemberName("kotlinx.coroutines", "CoroutineScope", isExtension = true),
-        )
-        beginControlFlow(
-            "val deferred = scope.%M {",
-            MemberName("kotlinx.coroutines", "async", isExtension = true),
-        )
         addStatement(
             "%M(%L)%L",
             MemberName(entryPoint.packageName, entryPoint.name),
@@ -325,20 +310,7 @@ private fun FunSpec.Builder.callMethod(
                 CodeBlock.of("")
             },
         )
-        endControlFlow()
 
-        addStatement(
-            "deferred.%M().get()",
-            MemberName("kotlinx.coroutines.future", "asCompletableFuture"),
-        )
-
-        nextControlFlow(
-            "catch (suspendUserError: %T)",
-            ClassName("java.util.concurrent", "ExecutionException"),
-        )
-        addStatement("throw suspendUserError.cause!!")
-        nextControlFlow("finally")
-        addStatement("executorCoroutineDispatcher.close()")
         endControlFlow()
     } else {
         if (hasOutput) {
