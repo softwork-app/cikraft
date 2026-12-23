@@ -135,7 +135,7 @@ public class IntegrationFlowBuilder(
                     File(outputFolder, "properties/$stageName").apply {
                         mkdirs()
                     },
-                    "${createdFlow.rawName}.json",
+                    "${createdFlow.rawName}.properties",
                 ).writeText(
                     Json.encodeToString(
                         MapSerializer(String.serializer(), Value.serializer()),
