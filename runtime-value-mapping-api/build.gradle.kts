@@ -11,19 +11,15 @@ kotlin {
     }
 
     sourceSets {
-        commonMain {
-            dependencies {
-                api(libs.serialization.core)
-            }
-        }
-
         jvmMain {
             dependencies {
                 compileOnly(libs.sapci.generic.api)
             }
         }
+
         jvmTest {
             dependencies {
+                implementation(libs.serialization.core)
                 implementation(libs.sapci.generic.api)
             }
         }
@@ -44,5 +40,6 @@ kotlin {
 }
 
 dependencies {
+    testFixturesApi(libs.serialization.core)
     testFixturesApi(libs.sapci.generic.api)
 }

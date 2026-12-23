@@ -18,7 +18,7 @@ class MockValueMappingApi(val values: Iterable<Value>) : ValueMappingApi {
                 && value.sourceValue == sourceValue
                 && value.targetAgency == targetAgency
                 && value.targetIdentifier == targetIdentifier
-                ) {
+            ) {
                 return value.targetValue
             }
         }
