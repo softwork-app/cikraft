@@ -477,7 +477,7 @@ public abstract class InfrastructureIntegrationFlowsFeature :
                             it.flowTarget.set(iFlowBuildModel.target)
                             it.parametersFile.set(
                                 createInfrastructureDryRun.flatMap { it.outputFolder }
-                                    .map { it.file("properties/$stageName/${iFlowBuildModel.name}.properties") },
+                                    .map { it.file("properties/$stageName/${iFlowBuildModel.name}.json") },
                             )
 
                             it.workerClasspath.from(apiWorkerClasspath)
@@ -553,7 +553,7 @@ public abstract class InfrastructureIntegrationFlowsFeature :
                                     createInfrastructureDryRun.flatMap { it.outputFolder }
                                         .map {
                                             it.file(
-                                                "properties/$transportStageName/${iFlowBuildModel.name}.properties",
+                                                "properties/$transportStageName/${iFlowBuildModel.name}.json",
                                             )
                                         },
                                 )
@@ -677,7 +677,13 @@ public abstract class InfrastructureIntegrationFlowsR8Feature :
                 it.dependencies.add(dependencyFactory.create(SAPCI_CAMEL))
                 it.dependencies.add(dependencyFactory.create(SAPCI_ACTIVATION))
                 it.dependencies.add(
-                    dependencyFactory.create("app.softwork.cikraft:runtime-value-mapping-api:$VERSION"),
+                    dependencyFactory.create("app.softwork.cikraft:runtime-value-mapping-api:$VERSION")
+                        .exclude(
+                            mapOf(
+                                "group" to "org.jetbrains.kotlin",
+                                "module" to "kotlin-stdlib",
+                            ),
+                        ),
                 )
             }
 
