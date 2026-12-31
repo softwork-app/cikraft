@@ -10,6 +10,7 @@ import kotlin.time.Duration.Companion.seconds
 @DslMarker
 public annotation class FlowDSL
 
+@IgnorableReturnValue
 public fun Config.integrationFlow(
     autoNumbering: Boolean = false,
     builder: EndpointBuilder.() -> Unit,
@@ -859,6 +860,7 @@ public sealed class StepBuilder private constructor(
         }
     }
 
+    @IgnorableReturnValue
     public fun groovyScript(
         name: String = "Custom Groovy Script",
         function: String = "processData",
@@ -905,6 +907,7 @@ public sealed class StepBuilder private constructor(
         return groovyScript
     }
 
+    @IgnorableReturnValue
     public fun contentModifier(
         name: String = "Content Modifier",
         builder: ContentModifierBuilder.() -> Unit,
@@ -955,6 +958,7 @@ public sealed class StepBuilder private constructor(
     /**
      * Store the whole message in the [dataStoreName] for a [expirationPeriod] with the [entryID].
      */
+    @IgnorableReturnValue
     public fun write(
         name: String = "Write",
         dataStoreName: String,
@@ -1024,6 +1028,7 @@ public sealed class StepBuilder private constructor(
      *
      * This step also sets the headers `SAP_DataStoreCreatedAt` and `SAP_DataStoreExpiresAt` representing a timestamp.
      */
+    @IgnorableReturnValue
     public fun get(
         name: String = "Get",
         dataStoreName: String,
@@ -1086,6 +1091,7 @@ public sealed class StepBuilder private constructor(
     /**
      * Get all messages in the [dataStoreName] as XML.
      */
+    @IgnorableReturnValue
     public fun select(
         name: String = "Select",
         dataStoreName: String,
@@ -1143,6 +1149,7 @@ public sealed class StepBuilder private constructor(
     /**
      * Delete messages in the [dataStoreName].
      */
+    @IgnorableReturnValue
     public fun delete(
         name: String = "Delete",
         dataStoreName: String,

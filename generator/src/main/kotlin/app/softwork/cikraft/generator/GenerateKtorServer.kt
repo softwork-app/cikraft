@@ -660,11 +660,13 @@ private fun FunSpec.Builder.respondBody(
 
 private fun FunSpec.Builder.respondStatus(
     output: Header,
-) = addStatement(
-    "call.%M(%T.fromValue(result.${output.propertyName}))",
-    MemberName("io.ktor.server.response", "respond", isExtension = true),
-    HTTP_STATUS_CODE,
-)
+) {
+    addStatement(
+        "call.%M(%T.fromValue(result.${output.propertyName}))",
+        MemberName("io.ktor.server.response", "respond", isExtension = true),
+        HTTP_STATUS_CODE,
+    )
+}
 
 private fun FunSpec.Builder.setStatus(
     ref: String,

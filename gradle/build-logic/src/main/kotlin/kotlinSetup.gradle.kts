@@ -9,6 +9,10 @@ plugins {
 kotlin {
     jvmToolchain(8)
     explicitApi()
+
+    compilerOptions {
+        freeCompilerArgs.add("-Xreturn-value-checker=full")
+    }
 }
 
 publishing.publications.register<MavenPublication>("gpr") {

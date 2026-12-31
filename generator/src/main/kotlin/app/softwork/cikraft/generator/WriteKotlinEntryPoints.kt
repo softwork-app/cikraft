@@ -134,26 +134,30 @@ private fun String.withOpeningBrace(): String {
     return "$this {\n"
 }
 
-private fun FunSpec.Builder.nextControlFlowFixed(controlFlow: String, vararg args: Any?): FunSpec.Builder = addCode(
-    "%L",
-    CodeBlock.Builder().apply {
-        unindent()
-        add("}${controlFlow.withOpeningBrace()}", *args)
-        indent()
-    }.build(),
-)
+private fun FunSpec.Builder.nextControlFlowFixed(controlFlow: String, vararg args: Any?) {
+    addCode(
+        "%L",
+        CodeBlock.Builder().apply {
+            unindent()
+            add("}${controlFlow.withOpeningBrace()}", *args)
+            indent()
+        }.build(),
+    )
+}
 
-private fun FunSpec.Builder.endControlFlow(controlFlow: String?, vararg args: Any?): FunSpec.Builder = addCode(
-    "%L",
-    CodeBlock.Builder().apply {
-        unindent()
-        add("}")
-        if (controlFlow != null) {
-            add(" $controlFlow", args = args)
-        }
-        add("\n")
-    }.build(),
-)
+private fun FunSpec.Builder.endControlFlow(controlFlow: String?, vararg args: Any?) {
+    addCode(
+        "%L",
+        CodeBlock.Builder().apply {
+            unindent()
+            add("}")
+            if (controlFlow != null) {
+                add(" $controlFlow", args = args)
+            }
+            add("\n")
+        }.build(),
+    )
+}
 
 private fun FunSpec.Builder.getResponseFactory(
     output: Script.Body,
