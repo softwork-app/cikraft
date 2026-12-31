@@ -2,6 +2,9 @@ jvmApplication {
     toolchain.releaseVersion = 8
 
     kotlin {
+        compilerOptions {
+            freeCompilerArgs.add("-Xreturn-value-checker=full")
+        }
         serialization {
 
         }

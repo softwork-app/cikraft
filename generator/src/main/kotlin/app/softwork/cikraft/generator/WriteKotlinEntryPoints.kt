@@ -39,6 +39,7 @@ public fun writeKotlinEntryPoints(
             addFunction(
                 FunSpec.builder(name + "CiKraftEntrypoint").apply {
                     addAnnotation(AnnotationSpec.builder(JvmName::class).addMember("%S", entryPoint.name).build())
+                    addAnnotation(IgnorableReturnValue::class)
                     contextParameter("messageLog", MESSAGE_LOG)
                     receiver(MESSAGE)
                     returns(MESSAGE)
