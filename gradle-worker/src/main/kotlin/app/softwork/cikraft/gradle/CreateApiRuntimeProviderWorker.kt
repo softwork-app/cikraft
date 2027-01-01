@@ -57,7 +57,7 @@ public abstract class CreateApiRuntimeProviderWorker : WorkAction<CreateApiRunti
         }
         runBlocking {
             if (apiManagementClient.getApiProvider(parameters.name.get()) == null) {
-                apiManagementClient.createApiProvider(
+                val _ = apiManagementClient.createApiProvider(
                     Provider.New(
                         destType = Provider.DestType.CPIRuntime,
                         host = parameters.runtimeHost.get(),

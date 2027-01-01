@@ -27,7 +27,6 @@
     <ID>LongMethod:GenerateTypedKotlinStepBuilder.kt:@ExperimentalKotlinPoetApi private fun createEntryPointFunction: FunSpec</ID>
     <ID>LongMethod:WriteKotlinEntryPoints.kt:private fun CodeGenTree.Type.getSerializerOrFail: CodeBlock</ID>
     <ID>LongMethod:WriteKotlinEntryPoints.kt:private fun FunSpec.Builder.addOutputs</ID>
-    <ID>LongMethod:WriteKotlinEntryPoints.kt:private fun FunSpec.Builder.callMethod</ID>
     <ID>LongMethod:WriteKotlinEntryPoints.kt:private fun Script.getInputs: CodeBlock</ID>
     <ID>LoopWithTooManyJumpStatements:GenerateFunction.kt:for</ID>
     <ID>LoopWithTooManyJumpStatements:GenerateKtorServer.kt:for</ID>

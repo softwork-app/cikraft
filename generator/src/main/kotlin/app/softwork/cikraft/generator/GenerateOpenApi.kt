@@ -707,29 +707,35 @@ private fun NormalClass.toNormalSchema(
                     when (val propertyType = member.type) {
                         is Builtin -> continue
 
-                        is Type.ARRAY -> propertyType.item.toArrayType(
-                            kdoc = null,
-                            refOnly = false,
-                            uniqueItems = false,
-                            sealedSubClasses = sealedSubClasses,
-                            add = add,
-                        )
+                        is Type.ARRAY -> {
+                            val _ = propertyType.item.toArrayType(
+                                kdoc = null,
+                                refOnly = false,
+                                uniqueItems = false,
+                                sealedSubClasses = sealedSubClasses,
+                                add = add,
+                            )
+                        }
 
-                        is LIST -> propertyType.item.toArrayType(
-                            kdoc = null,
-                            refOnly = false,
-                            uniqueItems = false,
-                            sealedSubClasses = sealedSubClasses,
-                            add = add,
-                        )
+                        is LIST -> {
+                            val _ = propertyType.item.toArrayType(
+                                kdoc = null,
+                                refOnly = false,
+                                uniqueItems = false,
+                                sealedSubClasses = sealedSubClasses,
+                                add = add,
+                            )
+                        }
 
-                        is SET -> propertyType.item.toArrayType(
-                            kdoc = null,
-                            refOnly = false,
-                            uniqueItems = true,
-                            sealedSubClasses = sealedSubClasses,
-                            add = add,
-                        )
+                        is SET -> {
+                            val _ = propertyType.item.toArrayType(
+                                kdoc = null,
+                                refOnly = false,
+                                uniqueItems = true,
+                                sealedSubClasses = sealedSubClasses,
+                                add = add,
+                            )
+                        }
 
                         is MAP -> {
                             require(propertyType.key == Builtin.STRING) {

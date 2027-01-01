@@ -3,9 +3,9 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>CyclomaticComplexMethod:CreateArtifact.kt:CreateArtifact.Companion$public fun fromZip: CreateArtifact</ID>
+    <ID>LongMethod:FlowDSL.kt:@IgnorableReturnValue public fun Config.integrationFlow: Definitions</ID>
     <ID>LongMethod:FlowDSL.kt:EndpointBuilder$internal fun buildMessageFlow: MessageFlow?</ID>
     <ID>LongMethod:FlowDSL.kt:private fun Entry.toProcess: Process</ID>
-    <ID>LongMethod:FlowDSL.kt:public fun Config.integrationFlow: Definitions</ID>
     <ID>LoopWithTooManyJumpStatements:CreateArtifact.kt:CreateArtifact.Companion$while</ID>
     <ID>LoopWithTooManyJumpStatements:StringProperties.kt:StringProperties$for</ID>
     <ID>MagicNumber:FlowDSL.kt:160</ID>

@@ -24,6 +24,7 @@ import java.io.InputStream
 import javax.naming.InitialContext
 import javax.sql.DataSource
 import kotlin.Boolean
+import kotlin.IgnorableReturnValue
 import kotlin.Int
 import kotlin.Pair
 import kotlin.String
@@ -42,6 +43,7 @@ import kotlinx.serialization.builtins.nullable
 import kotlinx.serialization.builtins.serializer
 
 @JvmName("foo")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.fooCiKraftEntrypoint(): Message {
   val acceptHeader: List<Pair<String, Map<String, String>>> = getHeader("Accept", String::class.java)?.split(",")?.map {
@@ -147,6 +149,7 @@ public fun Message.fooCiKraftEntrypoint(): Message {
 }
 
 @JvmName("fooSuspend")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.fooSuspendCiKraftEntrypoint(): Message {
   val acceptHeader: List<Pair<String, Map<String, String>>> = getHeader("Accept", String::class.java)?.split(",")?.map {
@@ -250,6 +253,7 @@ public fun Message.fooSuspendCiKraftEntrypoint(): Message {
 }
 
 @JvmName("serialized")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.serializedCiKraftEntrypoint(): Message {
   val acceptHeader: List<Pair<String, Map<String, String>>> = getHeader("Accept", String::class.java)?.split(",")?.map {
@@ -343,6 +347,7 @@ public fun Message.serializedCiKraftEntrypoint(): Message {
 }
 
 @JvmName("typed")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.typedCiKraftEntrypoint(): Message {
   val acceptHeader: List<Pair<String, Map<String, String>>> = getHeader("Accept", String::class.java)?.split(",")?.map {
@@ -438,6 +443,7 @@ public fun Message.typedCiKraftEntrypoint(): Message {
 }
 
 @JvmName("noError")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.noErrorCiKraftEntrypoint(): Message {
   val acceptHeader: List<Pair<String, Map<String, String>>> = getHeader("Accept", String::class.java)?.split(",")?.map {
@@ -492,6 +498,7 @@ public fun Message.noErrorCiKraftEntrypoint(): Message {
 }
 
 @JvmName("raw")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.rawCiKraftEntrypoint(): Message {
   try {
@@ -505,6 +512,7 @@ public fun Message.rawCiKraftEntrypoint(): Message {
 }
 
 @JvmName("rawSuspend")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.rawSuspendCiKraftEntrypoint(): Message {
   try {
@@ -520,6 +528,7 @@ public fun Message.rawSuspendCiKraftEntrypoint(): Message {
 }
 
 @JvmName("noOutputs")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.noOutputsCiKraftEntrypoint(): Message {
   val acceptHeader: List<Pair<String, Map<String, String>>> = getHeader("Accept", String::class.java)?.split(",")?.map {
@@ -571,6 +580,7 @@ public fun Message.noOutputsCiKraftEntrypoint(): Message {
 }
 
 @JvmName("setup")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.setupCiKraftEntrypoint(): Message {
   try {
@@ -584,6 +594,7 @@ public fun Message.setupCiKraftEntrypoint(): Message {
 }
 
 @JvmName("twoPart1")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.twoPart1CiKraftEntrypoint(): Message {
   val acceptHeader: List<Pair<String, Map<String, String>>> = getHeader("Accept", String::class.java)?.split(",")?.map {
@@ -658,6 +669,7 @@ public fun Message.twoPart1CiKraftEntrypoint(): Message {
 }
 
 @JvmName("twoPart2")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.twoPart2CiKraftEntrypoint(): Message {
   val acceptHeader: List<Pair<String, Map<String, String>>> = getHeader("Accept", String::class.java)?.split(",")?.map {
@@ -738,6 +750,7 @@ public fun Message.twoPart2CiKraftEntrypoint(): Message {
 }
 
 @JvmName("javaStreams")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.javaStreamsCiKraftEntrypoint(): Message {
   val acceptHeader: List<Pair<String, Map<String, String>>> = getHeader("Accept", String::class.java)?.split(",")?.map {
@@ -831,6 +844,7 @@ public fun Message.javaStreamsCiKraftEntrypoint(): Message {
 }
 
 @JvmName("binaryRedirect")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.binaryRedirectCiKraftEntrypoint(): Message {
   val acceptHeader: List<Pair<String, Map<String, String>>> = getHeader("Accept", String::class.java)?.split(",")?.map {
@@ -902,6 +916,7 @@ public fun Message.binaryRedirectCiKraftEntrypoint(): Message {
 }
 
 @JvmName("kotlinxIO")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.kotlinxIOCiKraftEntrypoint(): Message {
   val acceptHeader: List<Pair<String, Map<String, String>>> = getHeader("Accept", String::class.java)?.split(",")?.map {
@@ -995,6 +1010,7 @@ public fun Message.kotlinxIOCiKraftEntrypoint(): Message {
 }
 
 @JvmName("injectedBoolean")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.injectedBooleanCiKraftEntrypoint(): Message {
   try {
@@ -1008,6 +1024,7 @@ public fun Message.injectedBooleanCiKraftEntrypoint(): Message {
 }
 
 @JvmName("nullableReturn")
+@IgnorableReturnValue
 context(messageLog: MessageLog)
 public fun Message.nullableReturnCiKraftEntrypoint(): Message {
   try {
