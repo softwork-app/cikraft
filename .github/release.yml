@@ -7,9 +7,11 @@ changelog:
         labels:
           - dependencies
           - build
+          - github_actions
     - title: Updated Dependencies
       labels:
         - dependencies
       exclude:
         labels:
           - build
+          - github_actions
